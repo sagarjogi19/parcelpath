@@ -1,0 +1,30 @@
+﻿{
+    "description": "Sample Shopify order webhook for local testing",
+    "env": {
+        "SHOPIFY_WEBHOOK_SECRET": "parcelpath-shopify-test-secret"
+    },
+    "headers": {
+        "Content-Type": "application/json",
+        "X-Shopify-Hmac-Sha256": "K4HHpQbKLpmrfCjC6fhQrbZ4DGFbT6mcL7Bp03ie9Yw=",
+        "X-Shopify-Topic": "orders/create"
+    },
+    "endpoint": "POST /webhooks/orders/shopify",
+    "payload": {
+        "id": 5678901234567,
+        "merchant_slug": "acme-shipping",
+        "email": "shop-customer@example.com",
+        "customer_name": "Shop Customer",
+        "service_level": "ground",
+        "shipping_address": {
+            "name": "Shop Customer",
+            "line1": "742 Evergreen Terrace",
+            "line2": null,
+            "city": "Springfield",
+            "province": "IL",
+            "zip": "62704",
+            "country_code": "US"
+        }
+    },
+    "raw_body": "{\"id\":5678901234567,\"merchant_slug\":\"acme-shipping\",\"email\":\"shop-customer@example.com\",\"customer_name\":\"Shop Customer\",\"service_level\":\"ground\",\"shipping_address\":{\"name\":\"Shop Customer\",\"line1\":\"742 Evergreen Terrace\",\"line2\":null,\"city\":\"Springfield\",\"province\":\"IL\",\"zip\":\"62704\",\"country_code\":\"US\"}}",
+    "curl_example": "curl -X POST http://localhost:8000/webhooks/orders/shopify -H \"Content-Type: application/json\" -H \"X-Shopify-Hmac-Sha256: K4HHpQbKLpmrfCjC6fhQrbZ4DGFbT6mcL7Bp03ie9Yw=\" -d \"{\\\"id\\\":5678901234567,\\\"merchant_slug\\\":\\\"acme-shipping\\\",\\\"email\\\":\\\"shop-customer@example.com\\\",\\\"customer_name\\\":\\\"Shop Customer\\\",\\\"service_level\\\":\\\"ground\\\",\\\"shipping_address\\\":{\\\"name\\\":\\\"Shop Customer\\\",\\\"line1\\\":\\\"742 Evergreen Terrace\\\",\\\"line2\\\":null,\\\"city\\\":\\\"Springfield\\\",\\\"province\\\":\\\"IL\\\",\\\"zip\\\":\\\"62704\\\",\\\"country_code\\\":\\\"US\\\"}}\""
+}

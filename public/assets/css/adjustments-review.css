@@ -1,0 +1,9 @@
+#adjustments-table_wrapper .DTFC_LeftWrapper table,
+#adjustments-table_wrapper .DTFC_LeftWrapper {
+    background: #fff;
+}
+
+table.dataTable thead th.dtfc-fixed-left {
+    z-index: 3;
+    background: #f3f4f6;
+}
